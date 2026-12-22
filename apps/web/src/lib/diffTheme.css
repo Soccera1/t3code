@@ -1,3 +1,26 @@
+[data-column-number="6"] [data-line-number-content],
+[data-column-number="7"] [data-line-number-content],
+[data-column-number="67"] [data-line-number-content] {
+  font-weight: 900;
+  font-style: italic;
+  color: #1b122a;
+  background: #c4ff39;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px #1b122a;
+}
+
+[data-column-number="7"] [data-line-number-content] {
+  background: #b59aff;
+}
+
+[data-column-number="67"] [data-line-number-content] {
+  background: #ff9145;
+  box-shadow:
+    0 0 0 2px #1b122a,
+    0 3px #a17aff;
+  transform: rotate(-7deg);
+}
+
 [data-diffs-header],
 [data-diff],
 [data-file],

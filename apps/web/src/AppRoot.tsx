@@ -1,4 +1,6 @@
 import { RouterProvider } from "@tanstack/react-router";
+import "./components/six-seven.css";
+import { SixSevenReactions } from "./components/SixSeven";
 import { isElectron } from "./env";
 import { startDesktopUpdateLaunchNotice } from "./components/sidebar/updateEverythingRun";
 import { useMessages } from "gt-react";
@@ -47,7 +49,9 @@ export function AppRoot({ router }: { readonly router: AppRouter }) {
     <I18nProvider>
       <AppAtomRegistryProvider>
         <AppNotifications router={router} />
-        <RouterProvider router={router} />
+        <SixSevenReactions>
+          <RouterProvider router={router} />
+        </SixSevenReactions>
         <ElectronBrowserHost />
         <QuitHoldOverlay />
       </AppAtomRegistryProvider>

@@ -1,4 +1,6 @@
 import { copySnapshot } from "./copySnapshot";
+import { endsWithSixSeven } from "@t3tools/client-runtime/six-seven";
+import { SixSevenBurst, SixSevenSendIcon } from "../SixSeven";
 import { composerRequiresModifier } from "@t3tools/client-runtime/composer-shortcut-context";
 import { voiceMessageDuration } from "@t3tools/shared/speech";
 import { recordingFile } from "../files/voiceWaveform";
@@ -957,6 +959,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
   }, []);
   const questionPreparations = useQuestionAttachmentPreparation((state) => state.counts);
   const prompt = composerDraft.prompt;
+  const [celebrating, setCelebrating] = useState(false);
   const composerImages = attachmentDraft.images;
   const composerFiles = attachmentDraft.files;
   const inlineFileIdSet = (() => {
@@ -2108,6 +2111,9 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
     }
     onTypingGuardDraftChange();
     if (textChanged) pendingPromptHistoryRef.current = null;
+    if (textChanged && endsWithSixSeven(nextPrompt) && !endsWithSixSeven(promptRef.current)) {
+      setCelebrating(true);
+    }
     promptRef.current = nextPrompt;
     setPrompt(nextPrompt);
     if (promptHistoryPositionRef.current?.position.recalled !== nextPrompt) {
@@ -5052,6 +5058,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
       data-chat-composer-form="true"
       {...threadContextDropTargetProps()}
     >
+      {celebrating && <SixSevenBurst onFinish={() => setCelebrating(false)} />}
       {dictationPill === null || composerSuggestionsVisible ? null : dictationPillHost ? (
         createPortal(dictationPill, dictationPillHost)
       ) : (
@@ -5182,21 +5189,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                     ) : showResumeAction ? (
                       <PlayIcon className="size-4 fill-current" aria-hidden="true" />
                     ) : (
-                      <svg
-                        width="16"
-                        height="16"
-                        viewBox="0 0 16 16"
-                        fill="none"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M8 3L8 13M8 3L4 7M8 3L12 7"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
+                      <SixSevenSendIcon />
                     )}
                   </button>
                 </CollapsedComposerStopAction>

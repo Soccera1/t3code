@@ -25,6 +25,7 @@ import { Icon } from "../../ui/Icon.tsx";
 import { NavigationBar } from "../../ui/NavigationBar.tsx";
 import { Pressable } from "../../ui/Pressable.tsx";
 import { ScrollPage } from "../../ui/ScrollPage.tsx";
+import { SixSevenHero } from "../../ui/SixSeven.tsx";
 import { useTheme } from "../../ui/theme.ts";
 import { copyText, hitchRecorder, shareFile } from "../../ui/uikit.ts";
 import { WebView } from "../../ui/WebView.tsx";
@@ -40,15 +41,16 @@ export function AboutScreen() {
   const isAndroid = Platform.OS === "android";
   return (
     <SettingsPage>
+      <SixSevenHero />
       <GroupedSection
         title={m(msg({ context: "settings section about this mobile app" })`App`)}
         footer={
           isAndroid
             ? m(
-                msg`${{ product: "T3 Code" }} for Android, built on NitroUI. It shares ${{ package: "@t3tools/client-runtime" }} with the other clients.`,
+                msg`${{ product: "T67 Code" }} for Android, built on NitroUI. It shares ${{ package: "@t3tools/client-runtime" }} with the other clients.`,
               )
             : m(
-                msg`${{ product: "T3 Code" }} for iOS, built on NitroUI. It shares ${{ package: "@t3tools/client-runtime" }} with the other clients.`,
+                msg`${{ product: "T67 Code" }} for iOS, built on NitroUI. It shares ${{ package: "@t3tools/client-runtime" }} with the other clients.`,
               )
         }
       >
@@ -104,7 +106,7 @@ export function AboutScreen() {
               detail={
                 presentation.serverConfig === null
                   ? m(msg("Not connected"))
-                  : `T3 Code ${presentation.serverConfig.environment.serverVersion}`
+                  : `T67 Code ${presentation.serverConfig.environment.serverVersion}`
               }
             />
           ))}

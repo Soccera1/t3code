@@ -2,16 +2,15 @@
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout title="Page not found | T3 Code" description="This page does not exist on t3.codes." noindex>
+<Layout title="Page not found | T67 Code" description="This page does not exist on t3.codes." noindex>
   <section class="not-found container">
-    <p class="eyebrow">404</p>
-    <h1 class="display">This page does not exist.</h1>
+    <p class="eyebrow">404 ≠ 67</p>
+    <h1 class="display">We checked lines 6 and 7. No page.</h1>
     <p class="not-found-lede">
-      t3.codes is the only official T3 Code website. Download builds from this site, GitHub releases,
-      or the app stores.
+      We checked the other 65 lines too. Try the home page or visit t3.codes for the original app.
     </p>
     <div class="not-found-actions">
-      <a class="btn btn-primary btn-lg" href="/download">Download T3 Code</a>
+      <a class="btn btn-primary btn-lg" href="/download">Download T67 Code</a>
       <a class="btn btn-ghost btn-lg" href="/">Home</a>
     </div>
   </section>
@@ -19,9 +18,19 @@ import Layout from "../layouts/Layout.astro";
 
 <style>
   .not-found {
-    padding-top: 18vh;
-    padding-bottom: 18vh;
+    padding-top: 6vh;
+    padding-bottom: 7vh;
     max-width: 720px;
+  }
+
+  .not-found::before {
+    content: "";
+    display: block;
+    width: min(100%, 420px);
+    aspect-ratio: 12 / 5;
+    margin-block-end: 2rem;
+    background: url("../../../../assets/six-seven.svg") center / contain no-repeat;
+    transform: rotate(-6deg);
   }
 
   .not-found h1 {

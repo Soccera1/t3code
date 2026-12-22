@@ -1,4 +1,5 @@
 import { T, useGT } from "gt-react-native";
+import { SixSevenHero } from "../../components/SixSeven";
 import * as Dialog from "../../components/ui/Dialog";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import * as Application from "expo-application";
@@ -34,6 +35,7 @@ export function SettingsAboutRouteScreen() {
         contentContainerClassName="gap-6 px-5 pt-4"
         contentContainerStyle={{ paddingBottom: Math.max(insets.bottom, 18) + 18 }}
       >
+        <SixSevenHero />
         <AppSettingsSection />
       </ScrollView>
     </SettingsScreen>

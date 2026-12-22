@@ -13,6 +13,7 @@ import { SymbolView } from "../../components/ui/AppSymbol";
 import { AppText as Text } from "../../components/ui/AppText";
 import { ScreenScrollView } from "../../components/ui/ScreenScrollView";
 import { preloadWelcomeArt, WelcomeIntro } from "../../components/ui/WelcomeIntro";
+import { SixSevenPrint } from "../../components/SixSeven";
 import { useControlTheme } from "../../components/ui/useControlTheme";
 import { releaseLaunchSplashForWelcome } from "../../lib/launch-splash";
 import { resetRootStack } from "../../lib/root-stack-reset";
@@ -98,6 +99,7 @@ export function WelcomeRouteScreen() {
 
   return (
     <View className="flex-1" style={{ backgroundColor: colors.background }}>
+      <SixSevenPrint />
       {focused ? <StatusBar barStyle={colors.statusBar} /> : null}
       <ScreenScrollView
         contentInsetAdjustmentBehavior="never"
@@ -117,7 +119,7 @@ export function WelcomeRouteScreen() {
             className="text-center font-t3-bold"
             style={{ fontSize: 32, lineHeight: 39, letterSpacing: -1.25, color: colors.foreground }}
           >
-            {gt`Welcome to ${{ product: "T3 Code" }}`}
+            {gt`Welcome to ${{ product: "T67 Code" }}`}
           </Text>
           <Text
             className="mt-3 max-w-[246px] text-center"

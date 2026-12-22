@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+  <defs>
+    <path id="six" fill-rule="evenodd" d="M106 4H62Q5 4 5 74V94Q5 144 62 144Q119 144 119 98Q119 49 52 61Q54 43 72 43H106ZM50 99C50 79 75 79 75 99C75 117 50 117 50 99Z"/>
+    <path id="seven" d="M0 4H118V43L68 144H14L68 47H0Z"/>
+    <g id="eyes" stroke="#151021" stroke-width="4" fill="white">
+      <ellipse rx="14" ry="19" transform="rotate(-9)"/>
+      <ellipse cx="27" rx="14" ry="19" transform="rotate(9 27 0)"/>
+      <path stroke-width="11" stroke-linecap="round" d="M4 -1v6M30 -1v6"/>
+      <path stroke="white" stroke-linecap="round" d="M2 -3h1M28 -3h1"/>
+    </g>
+    <g id="hand" stroke="#151021" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="white" d="M88 40C76 28 72 13 60 13C48 12 54 26 61 32C44 32 30 19 20 9C9 -1 0 8 9 21C0 19 -1 31 11 39C5 46 19 54 28 55C37 67 62 66 76 62Z"/>
+      <path fill="none" d="M9 21Q18 32 37 39M11 39Q20 46 32 48M28 55L36 56M61 32Q48 31 45 44"/>
+      <rect x="72" y="35" width="21" height="36" rx="9" fill="#ffbf37" transform="rotate(26 82 53)"/>
+    </g>
+    <path id="star" d="M0 -18Q2 -2 15 0Q2 2 0 18Q-2 2 -15 0Q-2 -2 0 -18" fill="#ffca3b" stroke="#151021" stroke-width="3"/>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#ff6d35" stroke="white" stroke-width="9" d="M86 125L52 57L147 85L125 18L205 64L234 6L264 63L349 18L331 76L425 46L375 115L423 155L329 149L338 190L266 163L231 195L201 162L126 188L144 147L61 164Z"/>
+    <path stroke="#151021" stroke-width="13" fill="none" d="M157 112Q120 166 86 121M319 112Q374 171 398 79"/>
+    <g transform="translate(105 27) rotate(-10 62 72)" stroke="#151021" stroke-width="8">
+      <use href="#six" y="8" fill="#151021"/>
+      <use href="#six" fill="#c4ff39"/>
+      <use href="#eyes" x="48" y="30"/>
+      <path d="M78 49q8 10 17 -2" stroke-width="4" fill="none"/>
+    </g>
+    <g transform="translate(246 20) rotate(9 60 72)" stroke="#151021" stroke-width="8">
+      <use href="#seven" y="8" fill="#151021"/>
+      <use href="#seven" fill="#b59aff"/>
+      <use href="#eyes" transform="translate(74 22) scale(-1 1)"/>
+      <path d="M87 35q9 9 16 -4" stroke-width="4" fill="none"/>
+    </g>
+    <use href="#hand" transform="translate(5 65) rotate(7 40 30)"/>
+    <use href="#hand" transform="translate(473 14) scale(-1 1) rotate(-9 40 30)"/>
+    <use href="#star" x="80" y="28"/>
+    <use href="#star" x="384" y="159"/>
+    <use href="#star" transform="translate(44 177) scale(.65)"/>
+    <use href="#star" transform="translate(444 113) scale(.72)"/>
+  </g>
+</svg>

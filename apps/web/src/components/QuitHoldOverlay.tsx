@@ -62,6 +62,7 @@ export function QuitHoldOverlay() {
   return (
     <div
       role="status"
+      data-six-seven-goodbye=""
       className="pointer-events-none fixed inset-x-0 top-[22%] z-[150] flex justify-center"
     >
       <div className="rounded-full bg-foreground/95 px-8 py-4 text-2xl font-bold text-background shadow-xl">

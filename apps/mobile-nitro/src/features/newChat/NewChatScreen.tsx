@@ -18,6 +18,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Platform } from "nitro-ui-core";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
 import { Text, View } from "nitro-ui-renderer";
+import { SixSevenHero, SixSevenPrint } from "../../ui/SixSeven.tsx";
 
 import { m as mNow, useMessages } from "../../i18n/messages.ts";
 import { useIsFocused } from "../../lib/screenState.ts";
@@ -538,7 +539,9 @@ function NewChatContent(props: { readonly draft: NewChatDraft }) {
           paddingBottom: 24,
         }}
       >
+        <SixSevenPrint />
         <View layout={{ flexGrow: 1 }} />
+        {!editing && <SixSevenHero />}
         {target === null ? (
           <Text fontSize={17} color={theme.secondary} numberOfLines={0}>
             {m(msg("Connect an environment in Settings to start a thread."))}
@@ -639,7 +642,7 @@ function NewChatContent(props: { readonly draft: NewChatDraft }) {
         <Composer
           threadRef={threadRef}
           bottomInset={bottomInset}
-          placeholder={m(msg("Ask anything"))}
+          placeholder={m(msg("Ask anything. Try 67."))}
           accessory={accessory}
           onFocusChange={setFocused}
           onSend={send}

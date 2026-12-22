@@ -4,12 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta http-equiv="refresh" content="1" />
-    <title>Starting T3 Code</title>
+    <title>Starting T67 Code</title>
     <style>
       :root {
         color-scheme: light dark;
       }
       body {
+        background: repeating-linear-gradient(-67deg, #281947 0 36px, #211535 36px 67px);
+        color: white;
         margin: 0;
         min-height: 100vh;
         display: grid;
@@ -18,10 +20,22 @@
         font: 15px system-ui;
       }
       main {
+        background: #1b122a;
+        padding: 24px 4vw;
+        border: 3px solid #c4ff39;
+        box-shadow: 7px 7px #a17aff;
+        border-radius: 24px;
         width: min(300px, 80vw);
         display: grid;
         gap: 10px;
         justify-items: center;
+      }
+      main::before {
+        content: "🫴 67 🫴" / "";
+        color: #c4ff39;
+        font: italic 1000 clamp(32px, 13vw, 67px) / 1.4 system-ui;
+        text-shadow: 0 4px #8941ef;
+        transform: rotate(-6deg);
       }
       h1 {
         margin: 0;
@@ -42,14 +56,14 @@
       }
       .track {
         width: 100%;
-        height: 4px;
+        height: 7px;
         border-radius: 999px;
         overflow: hidden;
         background: color-mix(in srgb, currentColor 12%, transparent);
       }
       .track > div {
         height: 100%;
-        background: currentColor;
+        background: linear-gradient(90deg, #a17aff, #c4ff39);
       }
     </style>
   </head>

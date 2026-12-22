@@ -79,7 +79,10 @@ import {
 import { Platform } from "nitro-ui-core";
 import { LiquidGlassView } from "nitro-ui-glass";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
-import { Text, View, type ViewRef } from "nitro-ui-renderer";
+import { Image, Text, View, type ViewRef } from "nitro-ui-renderer";
+import { endsWithSixSeven } from "@t3tools/client-runtime/six-seven";
+import sticker from "../../../../mobile/assets/six-seven.png";
+import tape from "../../../../mobile/assets/six-seven-tape.png";
 
 import { useIsSplitExpanded } from "../../navigation/splitView.ts";
 import { openAppLink } from "../../navigation/rootNavigation.ts";
@@ -1532,7 +1535,7 @@ export const Composer = memo(function Composer(props: {
     ? props.run?.approvals[0]?.supportsFeedback
       ? m(msg("Send feedback to decline this request"))
       : m(msg("Send a message to decline and redirect the agent"))
-    : (props.placeholder ?? m(msg("Ask anything")));
+    : (props.placeholder ?? m(msg("Ask anything. Try 67.")));
   const message = error ?? attachmentBlock;
   const compatibility = local.provider?.compatibilityAdvisory;
   const advisory =
@@ -1988,6 +1991,12 @@ export const Composer = memo(function Composer(props: {
         </Text>
       )}
       <ComposerSurface radius={pillRadius}>
+        {endsWithSixSeven(draft) && (
+          <View layout={{ alignItems: "center" }} isUserInteractionEnabled={false}>
+            <Image image={sticker} resizeMode="contain" layout={{ width: 156, height: 65 }} />
+            <Image image={tape} resizeMode="contain" layout={{ width: 168, height: 16.5 }} />
+          </View>
+        )}
         {showAttachmentStrip ? (
           <View layout={{ paddingLeft: 14, paddingRight: 14, paddingTop: 12, paddingBottom: 2 }}>
             <AttachmentStrip

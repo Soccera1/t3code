@@ -1,4 +1,5 @@
 import { T, useGT, useMessages, Var } from "gt-react-native";
+import { SixSevenHero, SixSevenPrint } from "../../components/SixSeven";
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
 import { DraftEnvironmentControl } from "./DraftEnvironmentControl";
 import { NativeScrollEdgeEffectsContext } from "../../native/NativeScrollViewMarker";
@@ -867,6 +868,7 @@ export function NewTaskDraftScreen(props: {
             overflow: "hidden",
           }}
         >
+          <SixSevenPrint />
           <ScrollView
             alwaysBounceVertical={false}
             className="flex-1"
@@ -880,6 +882,7 @@ export function NewTaskDraftScreen(props: {
             testID="new-task-hero-scroll"
           >
             <View style={{ flexGrow: 1 }} />
+            <SixSevenHero />
             {hero}
             <View style={{ flexGrow: 2 }} />
           </ScrollView>
@@ -1057,7 +1060,7 @@ export function NewTaskDraftScreen(props: {
               draftKey={flow.draftKey}
               value={flow.prompt}
               onChangeText={flow.setPrompt}
-              placeholder={gt`Ask anything`}
+              placeholder={gt`Ask anything. Try 67.`}
               multiline
               style={{ minHeight: 64 }}
             />

@@ -10,6 +10,7 @@ import { createPortal } from "react-dom";
 
 import { ComposerHandleContext } from "../composerHandleContext";
 import { OwnerWindowContext } from "../lib/ownerWindow";
+import { SixSevenReactions } from "./SixSeven";
 import { moveWorkspaceFocus, startWorkspaceFocusIn } from "../lib/workspaceFocus";
 import { usePanelAnimationSettings } from "../panelAnimations";
 import type { AppRouter } from "../router";
@@ -161,18 +162,20 @@ function ThreadPopoutWindow({ popout }: { readonly popout: ThreadPopout }) {
       <title>{broadcasting ? APP_DISPLAY_NAME : shell?.title}</title>
       <RouterContextProvider router={popoutRouter}>
         <OwnerWindowContext value={popout.window}>
-          <PortalContainerContext value={popout.popups}>
-            <ConfirmDialogHost />
-            <SharedTooltipProvider>
-              <ComposerHandleContext value={composerRef}>
-                <ChatView
-                  environmentId={threadRef.environmentId}
-                  threadId={threadRef.threadId}
-                  routeKind="server"
-                />
-              </ComposerHandleContext>
-            </SharedTooltipProvider>
-          </PortalContainerContext>
+          <SixSevenReactions>
+            <PortalContainerContext value={popout.popups}>
+              <ConfirmDialogHost />
+              <SharedTooltipProvider>
+                <ComposerHandleContext value={composerRef}>
+                  <ChatView
+                    environmentId={threadRef.environmentId}
+                    threadId={threadRef.threadId}
+                    routeKind="server"
+                  />
+                </ComposerHandleContext>
+              </SharedTooltipProvider>
+            </PortalContainerContext>
+          </SixSevenReactions>
         </OwnerWindowContext>
       </RouterContextProvider>
       <QuitHoldOverlay />

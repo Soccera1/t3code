@@ -429,6 +429,40 @@
         color: var(--boot-foreground);
       }
 
+      #boot-shell::before,
+      #boot-shell::after {
+        position: absolute;
+        font: italic 1000 min(60vw, 77vh) / 1 system-ui;
+        -webkit-text-stroke: 0.016em #1b122a;
+        text-shadow: 0.015em 0.03em #1b122a;
+        pointer-events: none;
+      }
+
+      #boot-shell::before {
+        content: "6" / "";
+        color: #c4ff39;
+        right: 66%;
+        transform: rotate(-12deg);
+      }
+
+      #boot-shell::after {
+        content: "7" / "";
+        color: #a17aff;
+        left: 66%;
+        transform: rotate(12deg);
+      }
+
+      @media (max-width: 660px) {
+        #boot-shell::before {
+          bottom: 62%;
+          right: 55%;
+        }
+        #boot-shell::after {
+          bottom: 62%;
+          left: 55%;
+        }
+      }
+
       #boot-shell-card {
         position: relative;
         z-index: 1;
@@ -440,9 +474,60 @@
       }
 
       #boot-shell-logo {
-        width: 64px;
-        height: 64px;
+        width: 67px;
+        height: 67px;
         object-fit: contain;
+      }
+
+      #boot-shell-card::before,
+      #boot-shell-card::after {
+        content: "🫴" / "";
+        position: absolute;
+        right: 100%;
+        font-size: 32px;
+        transform: translateY(-6px);
+      }
+
+      #boot-shell-card::after {
+        right: auto;
+        left: 100%;
+        transform: scaleX(-1) translateY(7px);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        #boot-shell::before,
+        #boot-shell::after {
+          animation: toss 335ms ease-in-out 4 alternate;
+        }
+        #boot-shell::after {
+          animation-direction: alternate-reverse;
+        }
+        @keyframes toss {
+          to {
+            translate: 0 -8%;
+          }
+        }
+
+        #boot-shell-card::before,
+        #boot-shell-card::after {
+          animation: balance 335ms ease-in-out 4 alternate;
+        }
+
+        @keyframes balance {
+          to {
+            transform: translateY(7px);
+          }
+        }
+
+        #boot-shell-card::after {
+          animation-name: balance-right;
+        }
+
+        @keyframes balance-right {
+          to {
+            transform: scaleX(-1) translateY(-6px);
+          }
+        }
       }
 
       #boot-shell-progress {
@@ -735,13 +820,13 @@
       if (desktopDisplayName) document.title = desktopDisplayName;
     </script>
     <!-- vite.config.ts stamps the web build's channel into this title. -->
-    <title>T3 Code</title>
+    <title>T67 Code</title>
   </head>
   <body>
     <div id="root">
       <div id="boot-shell">
-        <div id="boot-shell-card" aria-label="T3 Code splash screen">
-          <img id="boot-shell-logo" src="/apple-touch-icon.png" alt="T3 Code" />
+        <div id="boot-shell-card" aria-label="T67 Code splash screen">
+          <img id="boot-shell-logo" src="/apple-touch-icon.png" alt="T67 Code" />
           <div id="boot-shell-progress" hidden>
             <p id="boot-shell-progress-title">Finishing update</p>
             <div id="boot-shell-progress-track" aria-hidden="true">
@@ -753,7 +838,7 @@
               ><span id="boot-shell-progress-elapsed" aria-hidden="true"></span>
             </p>
             <p id="boot-shell-progress-hint" hidden>
-              This step can take a while with a lot of chat history. T3 Code opens when it's done.
+              This step can take a while with a lot of chat history. T67 Code opens when it's done.
             </p>
           </div>
         </div>

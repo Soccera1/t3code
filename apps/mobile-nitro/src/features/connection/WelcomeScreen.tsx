@@ -2,6 +2,7 @@ import { msg } from "gt-i18n";
 import { ScrollView, ScrollViewContent, Text, useRootContext, View } from "nitro-ui-renderer";
 
 import { WelcomeIntro } from "./WelcomeIntro.tsx";
+import { SixSevenPrint } from "../../ui/SixSeven.tsx";
 import { useMessages } from "../../i18n/messages.ts";
 import { useViewControllerSize } from "../../navigation/createSheetStackNavigator.tsx";
 import { Icon } from "../../ui/Icon.tsx";
@@ -58,6 +59,7 @@ export function WelcomeScreen(props: {
           paddingBottom: bottomInset + 24,
         }}
       >
+        <SixSevenPrint />
         <WelcomeIntro
           scheme={appearance}
           width={Math.min(artWidth, (Math.max(140, availableHeight - 322) * 640) / 380)}
@@ -70,7 +72,7 @@ export function WelcomeScreen(props: {
             numberOfLines={0}
             textAlign="center"
           >
-            {m(msg`Welcome to ${{ product: "T3 Code" }}`)}
+            {m(msg`Welcome to ${{ product: "T67 Code" }}`)}
           </Text>
           <Text
             fontSize={17}

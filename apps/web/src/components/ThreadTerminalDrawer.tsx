@@ -1515,7 +1515,10 @@ interface ThreadTerminalDrawerProps {
 function FloatingTerminalToolbar({ children }: { children: ReactNode }) {
   return (
     <div className="pointer-events-none absolute right-2 top-2 z-20">
-      <div className="pointer-events-auto inline-flex items-center overflow-hidden rounded-md border border-border/80 bg-background shadow-xs">
+      <div
+        data-six-seven-terminal=""
+        className="pointer-events-auto inline-flex items-center overflow-hidden rounded-md border border-border/80 bg-background shadow-xs"
+      >
         {children}
       </div>
     </div>
@@ -2228,7 +2231,10 @@ export default function ThreadTerminalDrawer({
 
           {hasTerminalSidebar && (
             <aside className="flex w-36 min-w-36 flex-col border border-border/70 bg-muted/10">
-              <div className="flex h-[22px] items-stretch justify-end border-b border-border/70">
+              <div
+                data-six-seven-terminal=""
+                className="flex h-[22px] items-stretch justify-end border-b border-border/70"
+              >
                 {/* Sits above the taller touch resize handle so its buttons keep their taps. */}
                 <div className="inline-flex h-full items-stretch any-pointer-coarse:relative any-pointer-coarse:z-30">
                   <TerminalActionButton

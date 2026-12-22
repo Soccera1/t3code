@@ -25,28 +25,72 @@
         user-select: none;
         -webkit-app-region: drag;
       }
-      .spinner {
-        width: 26px;
-        height: 26px;
-        border: 3px solid __track__;
-        border-top-color: __accent__;
-        border-radius: 50%;
-        animation: spin 0.8s linear infinite;
+      .hands {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: __accent__;
+        font: 34px system-ui;
+      }
+      .hands b {
+        width: 61px;
+        border: 3px solid #1b122a;
+        color: #1b122a;
+        background: #c4ff39;
+        box-shadow: 0 5px #1b122a;
+        text-align: center;
+        font: italic 1000 67px / 1 system-ui;
+        border-radius: 18px;
+        rotate: -7deg;
+      }
+      .hands b + b {
+        background: #a17aff;
+        rotate: 6deg;
+      }
+      .hands span:last-child {
+        scale: -1 1;
+      }
+      body::before,
+      body::after {
+        position: absolute;
+        content: "";
+        inset: 0 0 auto;
+        height: 8px;
+        background: repeating-linear-gradient(
+          -67deg,
+          #a17aff 0 7px,
+          #c4ff39 7px 13px,
+          __track__ 13px 20px
+        );
+      }
+      body::after {
+        inset: auto 0 0;
       }
       .label {
         font-size: 13px;
         text-align: center;
         line-height: 1.5;
       }
-      @keyframes spin {
+      @media (prefers-reduced-motion: no-preference) {
+        .hands > * {
+          animation: weigh 335ms ease-in-out 6 alternate;
+        }
+        .hands > :nth-last-child(-n + 2) {
+          animation-direction: alternate-reverse;
+        }
+      }
+      @keyframes weigh {
+        from {
+          translate: 0 6px;
+        }
         to {
-          transform: rotate(360deg);
+          translate: 0 -7px;
         }
       }
     </style>
   </head>
   <body>
-    <div class="spinner"></div>
+    <div class="hands" aria-hidden="true"><span>🫴</span><b>6</b><b>7</b><span>🫴</span></div>
     <div class="label">__message__</div>
   </body>
 </html>

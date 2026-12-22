@@ -97,6 +97,7 @@ export const make = Effect.gen(function* () {
     );
     yield* electronApp.setAboutPanelOptions({
       applicationName: environment.displayName,
+      credits: "🫴  SIX  •  SEVEN  🫴\n⑥⑦  ⑥⑦  ⑥⑦  ⑥⑦  ⑥⑦  ⑥⑦  ⑥⑦",
       applicationVersion: environment.appVersion,
       version: Option.getOrElse(commitHash, () => "unknown"),
     });

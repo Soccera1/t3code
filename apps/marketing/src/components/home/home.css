@@ -48,6 +48,31 @@
   backdrop-filter: none;
 }
 
+.page.home > .nav::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 13px;
+  background: url("../../../../../assets/six-seven-tape.svg") center / auto 100% repeat-x;
+  pointer-events: none;
+}
+
+.home h2::before {
+  content: "67" / "";
+  display: block;
+  width: fit-content;
+  padding: 0.1em 0.3em;
+  margin: 0 0 0.65em 0.18em;
+  font: italic 1000 clamp(20px, 0.4em, 38px) / 1 system-ui;
+  letter-spacing: -0.07em;
+  color: #191029;
+  background: #c4ff39;
+  border: 2px solid #191029;
+  border-radius: 0.25em;
+  box-shadow: -0.08em 0.11em #a17aff;
+  transform: rotate(-7deg);
+}
+
 /*
  * The copies of the hero logos that fall down the page. See lib/logoPhysics.ts.
  * `body >` makes these win over the scoped styles in FloatingLogos.astro.

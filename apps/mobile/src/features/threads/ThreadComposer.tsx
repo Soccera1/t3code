@@ -1,4 +1,6 @@
 import { Button } from "../../components/ui/Button";
+import { Image } from "expo-image";
+import { endsWithSixSeven } from "@t3tools/client-runtime/six-seven";
 import * as Dialog from "../../components/ui/Dialog";
 import type { ComposerTextPaste } from "../../native/T3ComposerEditor.types";
 import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
@@ -852,7 +854,7 @@ export const ThreadComposer = function ThreadComposer(props: ThreadComposerProps
     armAgentAwarenessLiveActivityForLocalWork({
       environmentId: props.environmentId,
       threadTitle: props.selectedThread.title,
-      projectTitle: props.environmentLabel ?? "T3 Code",
+      projectTitle: props.environmentLabel ?? "T67 Code",
     });
   };
 
@@ -1097,6 +1099,18 @@ export const ThreadComposer = function ThreadComposer(props: ThreadComposerProps
           }}
         >
           {showsCommandMenu ? dictationError : null}
+          {endsWithSixSeven(draftMessage) && (
+            <View pointerEvents="none" className="items-center">
+              <Image
+                source={require("../../../assets/six-seven.png")}
+                style={{ width: 156, height: 65 }}
+              />
+              <Image
+                source={require("../../../assets/six-seven-tape.png")}
+                style={{ width: 168, height: 16.5 }}
+              />
+            </View>
+          )}
           {showAttachmentStrip ? editingAttachments : null}
           {attachmentBlockReason !== null ? (
             <View className="flex-row items-center gap-1.5 px-4 py-1.5">
